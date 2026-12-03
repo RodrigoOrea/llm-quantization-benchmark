@@ -1,5 +1,6 @@
 # Empirical Analysis of Post-Training Weight Quantization in Large Language Models: Decode Latency, Hardware Efficiency, and Generation Quality
 
+**Author:** Rodrigo Orea Izquierdo  
 **Model Family:** `Qwen/Qwen2.5-7B-Instruct` (FP16, INT8-LLM.int8, INT4-NF4, INT4-GPTQ, INT4-AWQ)  
 **Hardware Platform:** NVIDIA A100-SXM4-80GB (80 GB HBM2e, 2,039 GB/s theoretical peak bandwidth)  
 **Course:** Deep Learning — Final Project Report
