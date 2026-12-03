@@ -1,0 +1,437 @@
+{
+  "_meta": {
+    "mode": "smoke",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "gpu_total_vram_gb": 85.09,
+    "gpu_peak_bw_gbs": 2039.0,
+    "ref_a100_40gb_bw_gbs": 1555.0,
+    "torch_version": "2.8.0+cu129",
+    "cuda_version": "12.9",
+    "warmup_runs": 1,
+    "timed_runs": 2,
+    "prefill_lengths": [
+      128
+    ],
+    "decode_prompt_len": 64,
+    "decode_new_tokens": 16,
+    "decode_batch_sizes": [
+      1,
+      4
+    ]
+  },
+  "fp16|prefill|B=1|L=128": {
+    "variant": "fp16",
+    "task": "prefill",
+    "backend": "PyTorch FP16 / cuBLAS [torch.nn.modules.linear.Linear]",
+    "batch_size": 1,
+    "seq_len": 128,
+    "new_tokens": 1,
+    "ttft_ms_mean": 27.3818,
+    "ttft_ms_std": 0.397,
+    "ttft_ms_runs": [
+      27.6626,
+      27.1011
+    ],
+    "prefill_tok_s": 4674.63,
+    "static_weights_bytes": 15231233280,
+    "static_weights_gb": 15.2312,
+    "vram_after_load_gb": 15.2318,
+    "peak_vram_gb": 15.266
+  },
+  "fp16|decode|B=1|L=64|N=16": {
+    "variant": "fp16",
+    "task": "decode",
+    "backend": "PyTorch FP16 / cuBLAS [torch.nn.modules.linear.Linear]",
+    "batch_size": 1,
+    "seq_len": 64,
+    "new_tokens": 16,
+    "decode_steps": 15,
+    "t_prefill_1_ms_mean": 19.6619,
+    "t_prefill_1_ms_std": 0.1217,
+    "t_total_ms_mean": 261.6253,
+    "t_total_ms_std": 1.1586,
+    "tpot_ms_mean": 16.1309,
+    "tpot_ms_std": 0.0772,
+    "tpot_ms_runs": [
+      16.1855,
+      16.0763
+    ],
+    "throughput_tok_s_mean": 61.99,
+    "throughput_tok_s_std": 0.3,
+    "throughput_tok_s_runs": [
+      61.78,
+      62.2
+    ],
+    "static_weights_bytes": 15231233280,
+    "static_weights_gb": 15.2312,
+    "vram_after_load_gb": 15.2318,
+    "peak_vram_gb": 15.2531,
+    "bw_eff_gbs": 944.23,
+    "hbm_util_pct_gpu": 46.31,
+    "hbm_util_pct_1555": 60.72
+  },
+  "fp16|decode|B=4|L=64|N=16": {
+    "variant": "fp16",
+    "task": "decode",
+    "backend": "PyTorch FP16 / cuBLAS [torch.nn.modules.linear.Linear]",
+    "batch_size": 4,
+    "seq_len": 64,
+    "new_tokens": 16,
+    "decode_steps": 15,
+    "t_prefill_1_ms_mean": 27.1576,
+    "t_prefill_1_ms_std": 0.0893,
+    "t_total_ms_mean": 277.3732,
+    "t_total_ms_std": 2.1939,
+    "tpot_ms_mean": 16.681,
+    "tpot_ms_std": 0.1463,
+    "tpot_ms_runs": [
+      16.7845,
+      16.5776
+    ],
+    "throughput_tok_s_mean": 239.8,
+    "throughput_tok_s_std": 2.1,
+    "throughput_tok_s_runs": [
+      238.32,
+      241.29
+    ],
+    "static_weights_bytes": 15231233280,
+    "static_weights_gb": 15.2312,
+    "vram_after_load_gb": 15.2318,
+    "peak_vram_gb": 15.2932,
+    "bw_eff_gbs": 913.09,
+    "hbm_util_pct_gpu": 44.78,
+    "hbm_util_pct_1555": 58.72
+  },
+  "int8_bnb|prefill|B=1|L=128": {
+    "variant": "int8_bnb",
+    "task": "prefill",
+    "backend": "bitsandbytes LLM.int8 (8-bit + FP16 outlier decomposition) [bitsandbytes.nn.modules.Linear8bitLt]",
+    "batch_size": 1,
+    "seq_len": 128,
+    "new_tokens": 1,
+    "ttft_ms_mean": 100.1054,
+    "ttft_ms_std": 0.8432,
+    "ttft_ms_runs": [
+      99.5092,
+      100.7017
+    ],
+    "prefill_tok_s": 1278.65,
+    "static_weights_bytes": 8711507200,
+    "static_weights_gb": 8.7115,
+    "vram_after_load_gb": 8.72,
+    "peak_vram_gb": 8.9257
+  },
+  "int8_bnb|decode|B=1|L=64|N=16": {
+    "variant": "int8_bnb",
+    "task": "decode",
+    "backend": "bitsandbytes LLM.int8 (8-bit + FP16 outlier decomposition) [bitsandbytes.nn.modules.Linear8bitLt]",
+    "batch_size": 1,
+    "seq_len": 64,
+    "new_tokens": 16,
+    "decode_steps": 15,
+    "t_prefill_1_ms_mean": 98.7068,
+    "t_prefill_1_ms_std": 0.9636,
+    "t_total_ms_mean": 1254.0668,
+    "t_total_ms_std": 0.4085,
+    "tpot_ms_mean": 77.024,
+    "tpot_ms_std": 0.0272,
+    "tpot_ms_runs": [
+      77.0047,
+      77.0433
+    ],
+    "throughput_tok_s_mean": 12.98,
+    "throughput_tok_s_std": 0.0,
+    "throughput_tok_s_runs": [
+      12.99,
+      12.98
+    ],
+    "static_weights_bytes": 8711507200,
+    "static_weights_gb": 8.7115,
+    "vram_after_load_gb": 8.72,
+    "peak_vram_gb": 8.8431,
+    "bw_eff_gbs": 113.1,
+    "hbm_util_pct_gpu": 5.55,
+    "hbm_util_pct_1555": 7.27
+  },
+  "int8_bnb|decode|B=4|L=64|N=16": {
+    "variant": "int8_bnb",
+    "task": "decode",
+    "backend": "bitsandbytes LLM.int8 (8-bit + FP16 outlier decomposition) [bitsandbytes.nn.modules.Linear8bitLt]",
+    "batch_size": 4,
+    "seq_len": 64,
+    "new_tokens": 16,
+    "decode_steps": 15,
+    "t_prefill_1_ms_mean": 99.098,
+    "t_prefill_1_ms_std": 0.043,
+    "t_total_ms_mean": 1403.8897,
+    "t_total_ms_std": 0.9091,
+    "tpot_ms_mean": 86.9861,
+    "tpot_ms_std": 0.0606,
+    "tpot_ms_runs": [
+      86.9433,
+      87.029
+    ],
+    "throughput_tok_s_mean": 45.98,
+    "throughput_tok_s_std": 0.03,
+    "throughput_tok_s_runs": [
+      46.01,
+      45.96
+    ],
+    "static_weights_bytes": 8711507200,
+    "static_weights_gb": 8.7115,
+    "vram_after_load_gb": 8.72,
+    "peak_vram_gb": 8.872,
+    "bw_eff_gbs": 100.15,
+    "hbm_util_pct_gpu": 4.91,
+    "hbm_util_pct_1555": 6.44
+  },
+  "int4_nf4|prefill|B=1|L=128": {
+    "variant": "int4_nf4",
+    "task": "prefill",
+    "backend": "bitsandbytes NF4 (4-bit, compute_dtype=fp16) [bitsandbytes.nn.modules.Linear4bit]",
+    "batch_size": 1,
+    "seq_len": 128,
+    "new_tokens": 1,
+    "ttft_ms_mean": 43.3143,
+    "ttft_ms_std": 0.1723,
+    "ttft_ms_runs": [
+      43.1925,
+      43.4361
+    ],
+    "prefill_tok_s": 2955.14,
+    "static_weights_bytes": 5851143680,
+    "static_weights_gb": 5.8511,
+    "vram_after_load_gb": 5.8663,
+    "peak_vram_gb": 6.0229
+  },
+  "int4_nf4|decode|B=1|L=64|N=16": {
+    "variant": "int4_nf4",
+    "task": "decode",
+    "backend": "bitsandbytes NF4 (4-bit, compute_dtype=fp16) [bitsandbytes.nn.modules.Linear4bit]",
+    "batch_size": 1,
+    "seq_len": 64,
+    "new_tokens": 16,
+    "decode_steps": 15,
+    "t_prefill_1_ms_mean": 29.2789,
+    "t_prefill_1_ms_std": 0.0763,
+    "t_total_ms_mean": 350.4684,
+    "t_total_ms_std": 2.6934,
+    "tpot_ms_mean": 21.4126,
+    "tpot_ms_std": 0.1796,
+    "tpot_ms_runs": [
+      21.5396,
+      21.2857
+    ],
+    "throughput_tok_s_mean": 46.7,
+    "throughput_tok_s_std": 0.39,
+    "throughput_tok_s_runs": [
+      46.43,
+      46.98
+    ],
+    "static_weights_bytes": 5851143680,
+    "static_weights_gb": 5.8511,
+    "vram_after_load_gb": 5.8663,
+    "peak_vram_gb": 6.0106,
+    "bw_eff_gbs": 273.26,
+    "hbm_util_pct_gpu": 13.4,
+    "hbm_util_pct_1555": 17.57
+  },
+  "int4_nf4|decode|B=4|L=64|N=16": {
+    "variant": "int4_nf4",
+    "task": "decode",
+    "backend": "bitsandbytes NF4 (4-bit, compute_dtype=fp16) [bitsandbytes.nn.modules.Linear4bit]",
+    "batch_size": 4,
+    "seq_len": 64,
+    "new_tokens": 16,
+    "decode_steps": 15,
+    "t_prefill_1_ms_mean": 41.1463,
+    "t_prefill_1_ms_std": 0.3302,
+    "t_total_ms_mean": 404.5116,
+    "t_total_ms_std": 0.5101,
+    "tpot_ms_mean": 24.2244,
+    "tpot_ms_std": 0.034,
+    "tpot_ms_runs": [
+      24.2484,
+      24.2003
+    ],
+    "throughput_tok_s_mean": 165.12,
+    "throughput_tok_s_std": 0.23,
+    "throughput_tok_s_runs": [
+      164.96,
+      165.29
+    ],
+    "static_weights_bytes": 5851143680,
+    "static_weights_gb": 5.8511,
+    "vram_after_load_gb": 5.8663,
+    "peak_vram_gb": 6.0459,
+    "bw_eff_gbs": 241.54,
+    "hbm_util_pct_gpu": 11.85,
+    "hbm_util_pct_1555": 15.53
+  },
+  "int4_gptq|prefill|B=1|L=128": {
+    "variant": "int4_gptq",
+    "task": "prefill",
+    "backend": "GPTQModel Marlin fused W4A16 CUDA kernel [gptqmodel.nn_modules.qlinear.marlin.MarlinQuantLinear]",
+    "batch_size": 1,
+    "seq_len": 128,
+    "new_tokens": 1,
+    "ttft_ms_mean": 27.4086,
+    "ttft_ms_std": 0.099,
+    "ttft_ms_runs": [
+      27.4786,
+      27.3386
+    ],
+    "prefill_tok_s": 4670.07,
+    "static_weights_bytes": 5570747648,
+    "static_weights_gb": 5.5707,
+    "vram_after_load_gb": 5.5807,
+    "peak_vram_gb": 5.6121
+  },
+  "int4_gptq|decode|B=1|L=64|N=16": {
+    "variant": "int4_gptq",
+    "task": "decode",
+    "backend": "GPTQModel Marlin fused W4A16 CUDA kernel [gptqmodel.nn_modules.qlinear.marlin.MarlinQuantLinear]",
+    "batch_size": 1,
+    "seq_len": 64,
+    "new_tokens": 16,
+    "decode_steps": 15,
+    "t_prefill_1_ms_mean": 26.4409,
+    "t_prefill_1_ms_std": 0.0173,
+    "t_total_ms_mean": 272.7572,
+    "t_total_ms_std": 0.1861,
+    "tpot_ms_mean": 16.4211,
+    "tpot_ms_std": 0.0124,
+    "tpot_ms_runs": [
+      16.4123,
+      16.4299
+    ],
+    "throughput_tok_s_mean": 60.9,
+    "throughput_tok_s_std": 0.05,
+    "throughput_tok_s_runs": [
+      60.93,
+      60.86
+    ],
+    "static_weights_bytes": 5570747648,
+    "static_weights_gb": 5.5707,
+    "vram_after_load_gb": 5.5807,
+    "peak_vram_gb": 5.5964,
+    "bw_eff_gbs": 339.24,
+    "hbm_util_pct_gpu": 16.64,
+    "hbm_util_pct_1555": 21.82
+  },
+  "int4_gptq|decode|B=4|L=64|N=16": {
+    "variant": "int4_gptq",
+    "task": "decode",
+    "backend": "GPTQModel Marlin fused W4A16 CUDA kernel [gptqmodel.nn_modules.qlinear.marlin.MarlinQuantLinear]",
+    "batch_size": 4,
+    "seq_len": 64,
+    "new_tokens": 16,
+    "decode_steps": 15,
+    "t_prefill_1_ms_mean": 30.4407,
+    "t_prefill_1_ms_std": 0.0342,
+    "t_total_ms_mean": 285.561,
+    "t_total_ms_std": 2.4383,
+    "tpot_ms_mean": 17.008,
+    "tpot_ms_std": 0.1626,
+    "tpot_ms_runs": [
+      16.8931,
+      17.123
+    ],
+    "throughput_tok_s_mean": 235.19,
+    "throughput_tok_s_std": 2.25,
+    "throughput_tok_s_runs": [
+      236.78,
+      233.6
+    ],
+    "static_weights_bytes": 5570747648,
+    "static_weights_gb": 5.5707,
+    "vram_after_load_gb": 5.5807,
+    "peak_vram_gb": 5.6435,
+    "bw_eff_gbs": 327.54,
+    "hbm_util_pct_gpu": 16.06,
+    "hbm_util_pct_1555": 21.06
+  },
+  "int4_awq|prefill|B=1|L=128": {
+    "variant": "int4_awq",
+    "task": "prefill",
+    "backend": "AutoAWQ GEMM fused Triton W4A16 kernel (awq_gemm_triton) [awq.modules.linear.gemm.WQLinear_GEMM]",
+    "batch_size": 1,
+    "seq_len": 128,
+    "new_tokens": 1,
+    "ttft_ms_mean": 68.8705,
+    "ttft_ms_std": 0.5716,
+    "ttft_ms_runs": [
+      69.2747,
+      68.4663
+    ],
+    "prefill_tok_s": 1858.56,
+    "static_weights_bytes": 5570747648,
+    "static_weights_gb": 5.5707,
+    "vram_after_load_gb": 5.5793,
+    "peak_vram_gb": 5.6049
+  },
+  "int4_awq|decode|B=1|L=64|N=16": {
+    "variant": "int4_awq",
+    "task": "decode",
+    "backend": "AutoAWQ GEMM fused Triton W4A16 kernel (awq_gemm_triton) [awq.modules.linear.gemm.WQLinear_GEMM]",
+    "batch_size": 1,
+    "seq_len": 64,
+    "new_tokens": 16,
+    "decode_steps": 15,
+    "t_prefill_1_ms_mean": 33.9149,
+    "t_prefill_1_ms_std": 0.0884,
+    "t_total_ms_mean": 500.5174,
+    "t_total_ms_std": 2.1301,
+    "tpot_ms_mean": 31.1068,
+    "tpot_ms_std": 0.142,
+    "tpot_ms_runs": [
+      31.2072,
+      31.0064
+    ],
+    "throughput_tok_s_mean": 32.15,
+    "throughput_tok_s_std": 0.15,
+    "throughput_tok_s_runs": [
+      32.04,
+      32.25
+    ],
+    "static_weights_bytes": 5570747648,
+    "static_weights_gb": 5.5707,
+    "vram_after_load_gb": 5.5793,
+    "peak_vram_gb": 5.5921,
+    "bw_eff_gbs": 179.08,
+    "hbm_util_pct_gpu": 8.78,
+    "hbm_util_pct_1555": 11.52
+  },
+  "int4_awq|decode|B=4|L=64|N=16": {
+    "variant": "int4_awq",
+    "task": "decode",
+    "backend": "AutoAWQ GEMM fused Triton W4A16 kernel (awq_gemm_triton) [awq.modules.linear.gemm.WQLinear_GEMM]",
+    "batch_size": 4,
+    "seq_len": 64,
+    "new_tokens": 16,
+    "decode_steps": 15,
+    "t_prefill_1_ms_mean": 104.0845,
+    "t_prefill_1_ms_std": 0.3071,
+    "t_total_ms_mean": 569.4909,
+    "t_total_ms_std": 2.0992,
+    "tpot_ms_mean": 31.0271,
+    "tpot_ms_std": 0.1399,
+    "tpot_ms_runs": [
+      31.1261,
+      30.9281
+    ],
+    "throughput_tok_s_mean": 128.92,
+    "throughput_tok_s_std": 0.58,
+    "throughput_tok_s_runs": [
+      128.51,
+      129.33
+    ],
+    "static_weights_bytes": 5570747648,
+    "static_weights_gb": 5.5707,
+    "vram_after_load_gb": 5.5793,
+    "peak_vram_gb": 5.6305,
+    "bw_eff_gbs": 179.54,
+    "hbm_util_pct_gpu": 8.81,
+    "hbm_util_pct_1555": 11.55
+  }
+}
